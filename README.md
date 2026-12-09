@@ -1,4 +1,6 @@
-# Pyhton Projekt Modul 319
+# Kosondi - Bank App
+
+## Pyhton Projekt Modul 319
 Eine Konto-Verwaltung(Simulierte Bank-App) in Python für mehrere Benutzer. Jedes Konto ist mit einer PIN geschützt.
 Benutzer können Geld einzahlen, abheben und an andere Konten überweisen. Dabei gelten Limiten,
 und alle Buchungen werden in einem Verlauf gespeichert, der sich filtern lässt.
