@@ -10,7 +10,6 @@ und alle Buchungen werden in einem Verlauf gespeichert, der sich filtern lässt.
 - **Abheben**: Prüfung von Kontostand und Tageslimit (z. B. 1000 CHF pro Tag)
 - **Überweisen**: von einem Konto auf ein anderes, mit Prüfung von Zielkonto, Guthaben und Überweisungslimit
 - **Kontostand anzeigen**
-- **Verlauf anzeigen**: alle Buchungen, filterbar nach Art (Einzahlung, Auszahlung, Überweisung) oder nach Mindestbetrag
 - **Fehlerbehandlung**: Falsche Eingaben führen nicht zum Absturz, sondern zu einer verständlichen Meldung
 
 
