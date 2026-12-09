@@ -4,11 +4,12 @@ max_versuche = 3
 tageslimit = 1000.0
 überweisungslimit = 5000.0
 versuche = 0
+angemeldet = False
 
 konten = [
-    {"nummer": "001", "name": "Leon Kosumi", "pin": "56321", "kontostand": 67.0},
-    {"nummer": "002", "name": "Davide Gisondi", "pin": "83200", "kontostand": 59_000.0},
-    {"nummer": "003", "name": "Max Mustermann", "pin": "67067", "kontostand": 10_000_000.0}]
+    {"nummer": "1", "name": "Leon Kosumi", "pin": "56321", "kontostand": 67.0},
+    {"nummer": "2", "name": "Davide Gisondi", "pin": "83200", "kontostand": 59_000.0},
+    {"nummer": "3", "name": "Max Mustermann", "pin": "67067", "kontostand": 10_000_000.0}]
 
 def menu_anzeige():
     print("\n--- BANK-APP MENÜ ---")
@@ -18,18 +19,58 @@ def menu_anzeige():
     print("4. Beenden")
     wahl = input("Bitte wähle eine Option (1-4): ").strip()
     return wahl
+def konto_finden(konten, nummer):
+    for konto in konten:
+        if konto["nummer"] == nummer:
+            return konto
+    return None
+
+    print("Willkommen bei Kosondi!")
 
 
 while True:
-    eingabe = input("""Willkommen zu Kosondi
+    while True:
+        nummer = input("Bitte Kontonummer eingeben: ")
+        konto = konto_finden(konten, nummer)
+        if konto is None:
+            print("Dieses Konto gibt es nicht. Bitte nochmals versuchen.")
+        else:
+            break
+
+
+    while versuche < max_versuche:
+        anmeldungPIN = input("Bitte PIN eingeben: ")
+        try:
+            int(anmeldungPIN)
+        except:
+            print("Bitte nur Zahlen eingeben.")
+            versuche += 1
+            continue
+
+        if anmeldungPIN == konto["pin"]:
+            print("Anmeldung erfolgreich! Willkommen,", konto["name"])
+            angemeldet = True
+            break
+        else:
+            versuche += 1
+            if versuche == 1:
+                print("Falscher PIN noch 2 Versuche")
+            if versuche == 2:
+                print("Falscher PIN noch 1 Versuch")
+
+    if angemeldet:
+        break
+    else:
+        print("Maximale Versuche erreicht! Anmeldung abgebrochen.")
+        sys.exit()
+
+
+eingabe = input("""Willkommen zu Kosondi
 Was möchten Sie machen?
 1. Kontostand   2. Einzahlen  3. Auszahlen  4. Beenden
 """)
-    if eingabe == "4":
+if eingabe == "4":
         print("Du hast die Anwendung beendet")
+        print("Noch einen schönen Tag,", konto["name"])
         sys.exit()
         
-    
-    if versuche == max_versuche:
-        print("Maximale Versuche erreicht!")
-        sys.exit()
