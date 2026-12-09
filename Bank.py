@@ -1,3 +1,9 @@
+max_versuche = 3
+tageslimit = 1000.0
+überweisungslimit = 5000.0
+
+
+
 def menu_anzeige():
     print("\n--- BANK-APP MENÜ ---")
     print("1. Kontostand anzeigen")
