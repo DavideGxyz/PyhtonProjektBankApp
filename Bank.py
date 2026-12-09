@@ -1,7 +1,9 @@
+import sys
+
 max_versuche = 3
 tageslimit = 1000.0
 überweisungslimit = 5000.0
-
+versuche = 0
 
 
 def menu_anzeige():
@@ -12,3 +14,17 @@ def menu_anzeige():
     print("4. Beenden")
     wahl = input("Bitte wähle eine Option (1-4): ").strip()
     return wahl
+
+
+while True:
+    eingabe = input("""Willkommen zu Kosondi
+Was möchten Sie machen?
+1. Kontostand   2. Einzahlen  3. Auszahlen  4. Beenden
+""")
+    if eingabe == "4":
+        sys.exit()
+
+    
+    if versuche == max_versuche:
+        print("Maximale Versuche erreicht!")
+        sys.exit()
