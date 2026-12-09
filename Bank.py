@@ -5,6 +5,10 @@ tageslimit = 1000.0
 überweisungslimit = 5000.0
 versuche = 0
 
+konten = [
+    {"nummer": "001", "name": "Leon Kosumi", "pin": "56321", "kontostand": 67.0},
+    {"nummer": "002", "name": "Davide Gisondi", "pin": "83200", "kontostand": 59_000.0},
+    {"nummer": "003", "name": "Max Mustermann", "pin": "67067", "kontostand": 10_000_000.0}]
 
 def menu_anzeige():
     print("\n--- BANK-APP MENÜ ---")
