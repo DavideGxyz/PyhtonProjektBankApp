@@ -22,8 +22,9 @@ Was möchten Sie machen?
 1. Kontostand   2. Einzahlen  3. Auszahlen  4. Beenden
 """)
     if eingabe == "4":
+        print("Du hast die Anwendung beendet")
         sys.exit()
-
+        
     
     if versuche == max_versuche:
         print("Maximale Versuche erreicht!")
