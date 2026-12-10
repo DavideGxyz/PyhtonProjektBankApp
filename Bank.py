@@ -64,13 +64,33 @@ while True:
         print("Maximale Versuche erreicht! Anmeldung abgebrochen.")
         sys.exit()
 
-
-eingabe = input("""Willkommen zu Kosondi
+while True:
+    eingabe = input("""Willkommen zu Kosondi
 Was möchten Sie machen?
 1. Kontostand   2. Einzahlen  3. Auszahlen  4. Beenden
 """)
-if eingabe == "4":
+    
+    if eingabe == "4":
         print("Du hast die Anwendung beendet")
         print("Noch einen schönen Tag,", konto["name"])
         sys.exit()
-        
+    elif eingabe == "3":
+        while True:
+            einzahlangabe = int(input("Wie Viel möchten sie Auszahlen? ")) 
+            if einzahlangabe >  int(konto["kontostand"]):     
+                print("Sie haben nicht so Viel auf ihrem Konto")
+                continue
+            if einzahlangabe < int(konto["kontostand"]):
+                print(f"Sie haben nun {einzahlangabe} Franken ausgezahlt, ihr Guthaben Beträgt:", (int(konto["kontostand"]) - int(einzahlangabe)))
+                while True:
+                    abruchAuszahlung = input("""Was möchten sie machen
+1. Hauptmenü  2. Beenden""")
+                    if abruchAuszahlung == "1":
+                        break
+                    elif abruchAuszahlung == "2":
+                        print("Schönen Tag noch!")
+                        sys.exit()
+                    else:
+                        continue
+
+                
