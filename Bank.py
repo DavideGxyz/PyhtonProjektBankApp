@@ -76,12 +76,17 @@ Was möchten Sie machen?
         sys.exit()
     elif eingabe == "3":
         while True:
-            einzahlangabe = int(input("Wie Viel möchten sie Auszahlen? ")) 
-            if einzahlangabe >  int(konto["kontostand"]):     
-                print("Sie haben nicht so Viel auf ihrem Konto")
+            try:
+                einzahlangabe = float(input("Wie Viel möchten sie Auszahlen? ")) 
+                if einzahlangabe >  float(konto["kontostand"]):     
+                    print("Sie haben nicht so Viel auf ihrem Konto, sie haben:", konto["kontostand"])
+                    continue
+                if einzahlangabe < float(konto["kontostand"]):
+                    print(f"Sie haben nun {einzahlangabe} Franken ausgezahlt, ihr Guthaben Beträgt:", (int(konto["kontostand"]) - int(einzahlangabe)))
+            except:
+                print("Bitte gültige Zahl eingeben")   
                 continue
-            if einzahlangabe < int(konto["kontostand"]):
-                print(f"Sie haben nun {einzahlangabe} Franken ausgezahlt, ihr Guthaben Beträgt:", (int(konto["kontostand"]) - int(einzahlangabe)))
+
                 while True:
                     abruchAuszahlung = input("""Was möchten sie machen
 1. Hauptmenü  2. Beenden
@@ -92,7 +97,11 @@ Was möchten Sie machen?
                         print("Schönen Tag noch!")
                         sys.exit()
                     else:
+                        print("Bitte 1 oder 2 wählen.")
                         continue
                 break
-
+    elif eingabe == "2":
+        print("Einzahlung")
+    elif eingabe == "1":
+        print("Kontostand")
                 
