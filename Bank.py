@@ -84,7 +84,8 @@ Was möchten Sie machen?
                 print(f"Sie haben nun {einzahlangabe} Franken ausgezahlt, ihr Guthaben Beträgt:", (int(konto["kontostand"]) - int(einzahlangabe)))
                 while True:
                     abruchAuszahlung = input("""Was möchten sie machen
-1. Hauptmenü  2. Beenden""")
+1. Hauptmenü  2. Beenden
+""")
                     if abruchAuszahlung == "1":
                         break
                     elif abruchAuszahlung == "2":
@@ -92,5 +93,6 @@ Was möchten Sie machen?
                         sys.exit()
                     else:
                         continue
+                break
 
                 
