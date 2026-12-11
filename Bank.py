@@ -76,16 +76,17 @@ Was möchten Sie machen?
         print("Du hast die Anwendung beendet")
         print("Noch einen schönen Tag,", konto["name"])
         sys.exit()
+    
     elif eingabe == "3":
         while True:
             try:
-                einzahlangabe = float(input("Wie Viel möchten sie Auszahlen? ")) 
-                if einzahlangabe >  float(konto["kontostand"]):     
+                auszahlangabe = float(input("Wie viel möchten sie auszahlen? ")) 
+                if auszahlangabe >  float(konto["kontostand"]):     
                     print("Sie haben nicht so Viel auf ihrem Konto, sie haben:", konto["kontostand"])
                     continue
-                if einzahlangabe < float(konto["kontostand"]):
-                    print(f"Sie haben nun {einzahlangabe} Franken ausgezahlt, ihr Guthaben Beträgt:", (int(konto["kontostand"]) - int(einzahlangabe)))
-                if einzahlangabe <= 0:
+                if auszahlangabe < float(konto["kontostand"]):
+                    print(f"Sie haben nun {auszahlangabe} Franken ausgezahlt, ihr Guthaben Beträgt:", (int(konto["kontostand"]) - int(auszahlangabe)))
+                if auszahlangabe <= 0:
                     print("Bitte gültige Zahl")
                     continue
             except:
@@ -107,6 +108,13 @@ Was möchten Sie machen?
                 break
     elif eingabe == "2":
         print("Einzahlung")
-    elif eingabe == "1":
+        while True:
+            try:
+                einzahlangabe = float(int("WIe viel möchten sie einzahlen?, ACHTUNG: Limite Beträgt CHF.- 5000"))
+                if einzahlangabe >= 5000:
+                    print("Sie überschreiten die Einzahlungslimite")
+                
+    
+    else eingabe == "1":
         print(konto["kontostand"])
                 
