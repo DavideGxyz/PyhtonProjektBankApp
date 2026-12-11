@@ -9,7 +9,9 @@ angemeldet = False
 konten = [
     {"nummer": "1", "name": "Leon Kosumi", "pin": "56321", "kontostand": 67.0},
     {"nummer": "2", "name": "Davide Gisondi", "pin": "83200", "kontostand": 59_000.0},
-    {"nummer": "3", "name": "Max Mustermann", "pin": "67067", "kontostand": 10_000_000.0}]
+    {"nummer": "3", "name": "Max Mustermann", "pin": "67067", "kontostand": 10_000_000.0},
+    {"nummer": "4", "name": "Norbu Bohnsack", "pin": "12345", "kontostand": 100.0},
+    {"nummer": "5", "name": "Emil Kastl", "pin": "30182", "kontostand": 350.0}]
 
 def menu_anzeige():
     print("\n--- BANK-APP MENÜ ---")
@@ -83,6 +85,9 @@ Was möchten Sie machen?
                     continue
                 if einzahlangabe < float(konto["kontostand"]):
                     print(f"Sie haben nun {einzahlangabe} Franken ausgezahlt, ihr Guthaben Beträgt:", (int(konto["kontostand"]) - int(einzahlangabe)))
+                if einzahlangabe <= 0:
+                    print("Bitte gültige Zahl")
+                    continue
             except:
                 print("Bitte gültige Zahl eingeben")   
                 continue
@@ -103,5 +108,5 @@ Was möchten Sie machen?
     elif eingabe == "2":
         print("Einzahlung")
     elif eingabe == "1":
-        print("Kontostand")
+        print(konto["kontostand"])
                 
