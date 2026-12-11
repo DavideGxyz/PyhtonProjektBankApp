@@ -71,13 +71,16 @@ while True:
 while True:
     eingabe = input("""Willkommen zu Kosondi
 Was möchten Sie machen?
-1. Kontostand   2. Einzahlen  3. Auszahlen  4. Beenden
+1. Kontostand   2. Einzahlen  3. Auszahlen  4. Überweisen  5. Beenden
 """)
 
-    if eingabe == "4":
+    if eingabe == "5":
         print("Du hast die Anwendung beendet")
         print("Noch einen schönen Tag,", konto["name"])
         sys.exit()
+
+    elif eingabe == "4":
+        print("Überweisen")
 
     elif eingabe == "3":
         while True:
@@ -150,7 +153,7 @@ Was möchten Sie machen?
 """)
             if abruchKontostand == "1":
                 break
-            elif abruchKontostand:
+            elif abruchKontostand == "2":
                 print("Schönen Tag noch!")
                 sys.exit()
             else:
