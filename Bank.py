@@ -9,15 +9,9 @@ angemeldet = False
 konten = [
     {"nummer": "1", "name": "Leon Kosumi", "pin": "56321", "kontostand": 67.0},
     {"nummer": "2", "name": "Davide Gisondi", "pin": "83200", "kontostand": 59_000.0},
-    {
-        "nummer": "3",
-        "name": "Max Mustermann",
-        "pin": "67067",
-        "kontostand": 10_000_000.0,
-    },
+    {"nummer": "3","name": "Max Mustermann","pin": "67067","kontostand": 10_000_000.0,},
     {"nummer": "4", "name": "Norbu Bohnsack", "pin": "12345", "kontostand": 100.0},
-    {"nummer": "5", "name": "Emil Kastl", "pin": "30182", "kontostand": 350.0},
-]
+    {"nummer": "5", "name": "Emil Kastl", "pin": "30182", "kontostand": 350.0},]
 
 
 def menu_anzeige():
@@ -127,11 +121,8 @@ Was möchten Sie machen?
         print("Einzahlung")
         while True:
             try:
-                einzahlangabe = float(
-                    input(
-                        " Wie viel möchten sie einzahlen?, ACHTUNG: Limite Beträgt CHF.- 5000 "
-                    )
-                )
+                einzahlangabe = float(input("""Wie viel möchten sie einzahlen?, ACHTUNG: Limite Beträgt CHF.- 5000 
+"""))
                 if einzahlangabe >= 5000:
                     print("Sie überschreiten die Einzahlungslimite ")
                     continue
@@ -140,11 +131,7 @@ Was möchten Sie machen?
                     print("Geben sie bitte eine gültige Zahl ein ")
                     continue
                 else:
-                    print(
-                        f"Sie haben nun {einzahlangabe} Franken eingezahlt. Ihr aktueller Kontostand beträgt: ",
-                        konto["kontostand"] + einzahlangabe,
-                        "CHF",
-                    )
+                    print(f"Sie haben nun {einzahlangabe} Franken eingezahlt. Ihr aktueller Kontostand beträgt: ",konto["kontostand"] + einzahlangabe,"CHF", )
                     break
 
             except:
