@@ -110,11 +110,17 @@ Was möchten Sie machen?
         print("Einzahlung")
         while True:
             try:
-                einzahlangabe = float(int("WIe viel möchten sie einzahlen?, ACHTUNG: Limite Beträgt CHF.- 5000"))
+                einzahlangabe = float(input("Wie viel möchten sie einzahlen?, ACHTUNG: Limite Beträgt CHF.- 5000"))
                 if einzahlangabe >= 5000:
                     print("Sie überschreiten die Einzahlungslimite")
+                    continue
+                    
+            except:
+                print("Bitte gültige Zahel eingeben")
+
+
                 
     
-    else eingabe == "1":
+    elif eingabe == "1":
         print(konto["kontostand"])
                 
