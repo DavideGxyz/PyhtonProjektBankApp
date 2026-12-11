@@ -85,7 +85,9 @@ Was möchten Sie machen?
                     print("Sie haben nicht so Viel auf ihrem Konto, sie haben:", konto["kontostand"])
                     continue
                 if auszahlangabe < float(konto["kontostand"]):
-                    print(f"Sie haben nun {auszahlangabe} Franken ausgezahlt, ihr Guthaben Beträgt:", (int(konto["kontostand"]) - int(auszahlangabe)))
+                    konto["kontostand"] -= auszahlangabe
+                    print(f"Sie haben nun {auszahlangabe} Franken ausgezahlt, ihr Guthaben Beträgt:", (int(konto["kontostand"])))
+                    break
                 if auszahlangabe <= 0:
                     print("Bitte gültige Zahl")
                     continue
@@ -93,19 +95,19 @@ Was möchten Sie machen?
                 print("Bitte gültige Zahl eingeben")   
                 continue
 
-                while True:
-                    abruchAuszahlung = input("""Was möchten sie machen
+        while True:
+            kontoguthaben = int(konto["kontostand"]) - int(auszahlangabe)
+            abruchAuszahlung = input("""Was möchten sie machen
 1. Hauptmenü  2. Beenden
 """)
-                    if abruchAuszahlung == "1":
-                        break
-                    elif abruchAuszahlung == "2":
-                        print("Schönen Tag noch!")
-                        sys.exit()
-                    else:
-                        print("Bitte 1 oder 2 wählen.")
-                        continue
+            if abruchAuszahlung == "1":
                 break
+            elif abruchAuszahlung == "2":
+                print("Schönen Tag noch!")
+                sys.exit()
+            else:
+                print("Bitte 1 oder 2 wählen.")
+                continue
     elif eingabe == "2":
         print("Einzahlung")
         while True:
@@ -122,5 +124,5 @@ Was möchten Sie machen?
                 
     
     elif eingabe == "1":
-        print(konto["kontostand"])
+         print(konto["kontostand"])
                 
