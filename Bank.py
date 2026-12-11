@@ -143,5 +143,15 @@ Was möchten Sie machen?
                         continue
 
     elif eingabe == "1":
-        print(konto["kontostand"])
-                
+        while True:
+            print(konto["kontostand"])
+            abruchKontostand = input("""Was möchten sie machen
+1. Hauptmenü  2. Beenden
+""")
+            if abruchKontostand == "1":
+                break
+            elif abruchKontostand:
+                print("Schönen Tag noch!")
+                sys.exit()
+            else:
+                print("Bitte 1 oder 2 wählen.")
