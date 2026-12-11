@@ -9,9 +9,16 @@ angemeldet = False
 konten = [
     {"nummer": "1", "name": "Leon Kosumi", "pin": "56321", "kontostand": 67.0},
     {"nummer": "2", "name": "Davide Gisondi", "pin": "83200", "kontostand": 59_000.0},
-    {"nummer": "3", "name": "Max Mustermann", "pin": "67067", "kontostand": 10_000_000.0},
+    {
+        "nummer": "3",
+        "name": "Max Mustermann",
+        "pin": "67067",
+        "kontostand": 10_000_000.0,
+    },
     {"nummer": "4", "name": "Norbu Bohnsack", "pin": "12345", "kontostand": 100.0},
-    {"nummer": "5", "name": "Emil Kastl", "pin": "30182", "kontostand": 350.0}]
+    {"nummer": "5", "name": "Emil Kastl", "pin": "30182", "kontostand": 350.0},
+]
+
 
 def menu_anzeige():
     print("\n--- BANK-APP MENÜ ---")
@@ -21,6 +28,8 @@ def menu_anzeige():
     print("4. Beenden")
     wahl = input("Bitte wähle eine Option (1-4): ").strip()
     return wahl
+
+
 def konto_finden(konten, nummer):
     for konto in konten:
         if konto["nummer"] == nummer:
@@ -38,7 +47,6 @@ while True:
             print("Dieses Konto gibt es nicht. Bitte nochmals versuchen.")
         else:
             break
-
 
     while versuche < max_versuche:
         anmeldungPIN = input("Bitte PIN eingeben: ")
@@ -71,26 +79,32 @@ while True:
 Was möchten Sie machen?
 1. Kontostand   2. Einzahlen  3. Auszahlen  4. Beenden
 """)
-    
+
     if eingabe == "4":
         print("Du hast die Anwendung beendet")
         print("Noch einen schönen Tag,", konto["name"])
         sys.exit()
-    
+
     elif eingabe == "3":
         while True:
             try:
-                auszahlangabe = float(input("Wie viel möchten sie auszahlen? ")) 
-                if auszahlangabe >  float(konto["kontostand"]):     
-                    print("Sie haben nicht so Viel auf ihrem Konto, sie haben:", konto["kontostand"])
+                auszahlangabe = float(input("Wie viel möchten sie auszahlen? "))
+                if auszahlangabe > float(konto["kontostand"]):
+                    print(
+                        "Sie haben nicht so Viel auf ihrem Konto, sie haben:",
+                        konto["kontostand"],
+                    )
                     continue
                 if auszahlangabe < float(konto["kontostand"]):
-                    print(f"Sie haben nun {auszahlangabe} Franken ausgezahlt, ihr Guthaben Beträgt:", (int(konto["kontostand"]) - int(auszahlangabe)))
+                    print(
+                        f"Sie haben nun {auszahlangabe} Franken ausgezahlt, ihr Guthaben Beträgt:",
+                        (int(konto["kontostand"]) - int(auszahlangabe)),
+                    )
                 if auszahlangabe <= 0:
                     print("Bitte gültige Zahl")
                     continue
             except:
-                print("Bitte gültige Zahl eingeben")   
+                print("Bitte gültige Zahl eingeben")
                 continue
 
                 while True:
@@ -110,17 +124,28 @@ Was möchten Sie machen?
         print("Einzahlung")
         while True:
             try:
-                einzahlangabe = float(input("Wie viel möchten sie einzahlen?, ACHTUNG: Limite Beträgt CHF.- 5000"))
+                einzahlangabe = float(
+                    input(
+                        " Wie viel möchten sie einzahlen?, ACHTUNG: Limite Beträgt CHF.- 5000 "
+                    )
+                )
                 if einzahlangabe >= 5000:
-                    print("Sie überschreiten die Einzahlungslimite")
+                    print("Sie überschreiten die Einzahlungslimite ")
                     continue
-                    
+
+                elif einzahlangabe <= 0:
+                    print("Geben sie bitte eine gültige Zahl ein ")
+                    continue
+                else:
+                    print(
+                        f"Sie haben nun {einzahlangabe} Franken eingezahlt. Ihr aktueller Kontostand beträgt: ",
+                        konto["kontostand"] + einzahlangabe,
+                        "CHF",
+                    )
+                    break
+
             except:
-                print("Bitte gültige Zahel eingeben")
+                print("Bitte gültige Zahl eingeben ")
 
-
-                
-    
     elif eingabe == "1":
         print(konto["kontostand"])
-                
