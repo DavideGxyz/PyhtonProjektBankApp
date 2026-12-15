@@ -1,0 +1,5 @@
+1;Leon Kosumi;56321;67.0
+2;Davide Gisondi;83200;59000.0
+3;Max Mustermann;67067;10000000.0
+4;Norbu Bohnsack;12345;100.0
+5;Emil Kastl;30182;350.0
