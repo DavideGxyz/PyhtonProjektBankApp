@@ -13,24 +13,11 @@ konten = [
     {"nummer": "4", "name": "Norbu Bohnsack", "pin": "12345", "kontostand": 100.0},
     {"nummer": "5", "name": "Emil Kastl", "pin": "30182", "kontostand": 350.0},]
 
-
-def menu_anzeige():
-    print("\n--- BANK-APP MENÜ ---")
-    print("1. Kontostand anzeigen")
-    print("2. Geld einzahlen")
-    print("3. Geld abheben")
-    print("4. Beenden")
-    wahl = input("Bitte wähle eine Option (1-4): ").strip()
-    return wahl
-
-
 def konto_finden(konten, nummer):
     for konto in konten:
         if konto["nummer"] == nummer:
             return konto
     return None
-
-    print("Willkommen bei Kosondi!")
 
 
 while True:
@@ -80,7 +67,49 @@ Was möchten Sie machen?
         sys.exit()
 
     elif eingabe == "4":
-        print("Überweisen")
+        print("Überweisung")
+        while True:
+            zielnummer = input("Bitte Kontonummer vom Empfänger eingeben: ")
+            empfänger = konto_finden(konten, zielnummer)
+            if empfänger is None:
+                print("Dieses Konto gibt es nicht. Bitte nochmals versuchen.")
+                continue
+            if zielnummer == konto["nummer"]:
+                print("Sie können nicht an sich selbst überweisen.")
+                continue
+            break
+
+        while True:
+            try:
+                überweisangabe = float(input("Wie viel möchten sie überweisen? "))
+                if überweisangabe <= 0:
+                    print("Bitte gültige Zahl eingeben")
+                    continue
+                if überweisangabe > überweisungslimit:
+                    print("Sie überschreiten die Überweisungslimite von", überweisungslimit)
+                    continue
+                if überweisangabe > konto["kontostand"]:
+                    print("Sie haben nicht so viel auf ihrem Konto, sie haben:", konto["kontostand"])
+                    continue
+                konto["kontostand"] -= überweisangabe
+                empfänger["kontostand"] += überweisangabe
+                print(f"Sie haben {überweisangabe} Franken an", empfänger["name"], "überwiesen.")
+                print("Ihr neuer Kontostand beträgt:", konto["kontostand"])
+                break
+            except:
+                print("Bitte gültige Zahl eingeben")
+
+        while True:
+            abruchÜberweisung = input("""Was möchten sie machen
+1. Hauptmenü  2. Beenden
+""")
+            if abruchÜberweisung == "1":
+                break
+            elif abruchÜberweisung == "2":
+                print("Schönen Tag noch!")
+                sys.exit()
+            else:
+                print("Bitte 1 oder 2 wählen.")
 
     elif eingabe == "3":
         while True:
