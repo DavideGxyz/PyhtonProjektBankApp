@@ -6,12 +6,22 @@ tageslimit = 1000.0
 versuche = 0
 angemeldet = False
 
-konten = [
-    {"nummer": "1", "name": "Leon Kosumi", "pin": "56321", "kontostand": 67.0},
-    {"nummer": "2", "name": "Davide Gisondi", "pin": "83200", "kontostand": 59_000.0},
-    {"nummer": "3","name": "Max Mustermann","pin": "67067","kontostand": 10_000_000.0,},
-    {"nummer": "4", "name": "Norbu Bohnsack", "pin": "12345", "kontostand": 100.0},
-    {"nummer": "5", "name": "Emil Kastl", "pin": "30182", "kontostand": 350.0},]
+def konten_laden():
+    konten = []
+    datei = open("konten.txt", "r")
+    for zeile in datei:
+        if zeile.strip() == "":      
+            continue                
+        teile = zeile.strip().split(";")
+        konto = {
+            "nummer": teile[0],
+            "name": teile[1],
+            "pin": teile[2],
+            "kontostand": float(teile[3])
+        }
+        konten.append(konto)
+    datei.close()
+    return konten
 
 def konto_finden(konten, nummer):
     for konto in konten:
@@ -19,6 +29,7 @@ def konto_finden(konten, nummer):
             return konto
     return None
 
+konten = konten_laden()
 
 while True:
     while True:
