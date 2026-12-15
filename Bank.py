@@ -67,7 +67,6 @@ Was möchten Sie machen?
         sys.exit()
 
     elif eingabe == "4":
-        print("Überweisung")
         while True:
             zielnummer = input("Bitte Kontonummer vom Empfänger eingeben: ")
             empfänger = konto_finden(konten, zielnummer)
