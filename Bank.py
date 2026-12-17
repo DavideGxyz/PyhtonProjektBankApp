@@ -139,7 +139,6 @@ Was möchten Sie machen?
                 if auszahlangabe < float(konto["kontostand"]):
                     print(f"Sie haben nun {auszahlangabe} Franken ausgezahlt, ihr Guthaben Beträgt:",(int(konto["kontostand"]) - int(auszahlangabe)))
                     konto["kontostand"] -= auszahlangabe
-                    print(f"Sie haben nun {auszahlangabe} Franken ausgezahlt, ihr Guthaben Beträgt:", (int(konto["kontostand"])))
                     break
                 if auszahlangabe <= 0:
                     print("Bitte gültige Zahl")
