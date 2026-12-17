@@ -22,6 +22,12 @@ def konten_laden():
         konten.append(konto)
     datei.close()
     return konten
+def konten_speichern(konten):
+    datei = open("konten.txt", "w")
+    for konto in konten:
+        zeile = konto["nummer"] + ";" + konto["name"] + ";" + konto["pin"] + ";" + str(konto["kontostand"])
+        datei.write(zeile + "\n")
+    datei.close()
 
 def konto_finden(konten, nummer):
     for konto in konten:
@@ -75,6 +81,7 @@ Was möchten Sie machen?
     if eingabe == "5":
         print("Du hast die Anwendung beendet")
         print("Noch einen schönen Tag,", konto["name"])
+        konten_speichern(konten)
         sys.exit()
 
     elif eingabe == "4":
@@ -117,6 +124,7 @@ Was möchten Sie machen?
                 break
             elif abruchÜberweisung == "2":
                 print("Schönen Tag noch!")
+                konten_speichern(konten)
                 sys.exit()
             else:
                 print("Bitte 1 oder 2 wählen.")
@@ -148,6 +156,7 @@ Was möchten Sie machen?
                 break
             elif abruchAuszahlung == "2":
                 print("Schönen Tag noch!")
+                konten_speichern(konten)
                 sys.exit()
             else:
                 print("Bitte 1 oder 2 wählen.")
@@ -179,6 +188,7 @@ Was möchten Sie machen?
                         break
                     elif abruchEinzahlung == "2":
                         print("Schönen Tag noch!")
+                        konten_speichern(konten)
                         sys.exit()
                     else:
                         print("Bitte 1 oder 2 wählen.")
@@ -194,6 +204,8 @@ Was möchten Sie machen?
                 break
             elif abruchKontostand == "2":
                 print("Schönen Tag noch!")
+                konten_speichern(konten) 
                 sys.exit()
             else:
                 print("Bitte 1 oder 2 wählen.")
+    konten_speichern(konten)
