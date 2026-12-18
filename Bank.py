@@ -34,6 +34,13 @@ def konto_finden(konten, nummer):
         if konto["nummer"] == nummer:
             return konto
     return None
+def startmenu():
+    global eingabe
+    eingabe = input("""Willkommen zu Kosondi
+Was möchten Sie machen?
+1. Kontostand   2. Einzahlen  3. Auszahlen  4. Überweisen  5. Beenden
+""")
+    return eingabe
 
 konten = konten_laden()
 
@@ -73,10 +80,7 @@ while True:
         sys.exit()
 
 while True:
-    eingabe = input("""Willkommen zu Kosondi
-Was möchten Sie machen?
-1. Kontostand   2. Einzahlen  3. Auszahlen  4. Überweisen  5. Beenden
-""")
+    startmenu()
 
     if eingabe == "5":
         print("Du hast die Anwendung beendet")
