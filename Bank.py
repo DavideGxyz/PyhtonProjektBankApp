@@ -1,12 +1,5 @@
 import sys
 
-max_versuche = 3
-tageslimit = 1000.0
-überweisungslimit = 5000.0
-versuche = 0
-namensfehler = 0
-angemeldet = False
-
 def konten_laden():
     konten = []
     datei = open("konten.txt", "r")
@@ -29,7 +22,6 @@ def konten_speichern(konten):
         zeile = konto["nummer"] + ";" + konto["name"] + ";" + konto["pin"] + ";" + str(konto["kontostand"])
         datei.write(zeile + "\n")
     datei.close()
-
 def konto_finden(konten, nummer):
     for konto in konten:
         if konto["nummer"] == nummer:
@@ -49,7 +41,13 @@ def programmEnde():
         print("Noch einen schönen Tag,", konto["name"])
     sys.exit()
 
-
+max_versuche = 3
+Auszahlungslimit = 1000.0
+überweisungslimit = 5000.0
+einzahlungslimit = 5000.0
+versuche = 0
+namensfehler = 0
+angemeldet = False
 konten = konten_laden()
 
 while True:
@@ -154,6 +152,8 @@ while True:
                 if auszahlangabe <= 0:
                     print("Bitte gültige Zahl")
                     continue
+                if auszahlangabe >= Auszahlungslimit:
+                    print("Sie überschreiten die Auszahlungslimite")
             except:
                 print("Bitte gültige Zahl eingeben")
                 continue
@@ -176,7 +176,7 @@ while True:
             try:
                 einzahlangabe = float(input("""Wie viel möchten sie einzahlen?, ACHTUNG: Limite Beträgt CHF.- 5000 
 """))
-                if einzahlangabe >= 5000:
+                if einzahlangabe >= einzahlungslimit:
                     print("Sie überschreiten die Einzahlungslimite ")
                     continue
 
