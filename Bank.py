@@ -4,6 +4,7 @@ max_versuche = 3
 tageslimit = 1000.0
 überweisungslimit = 5000.0
 versuche = 0
+namensfehler = 0
 angemeldet = False
 
 def konten_laden():
@@ -41,6 +42,13 @@ Was möchten Sie machen?
 1. Kontostand   2. Einzahlen  3. Auszahlen  4. Überweisen  5. Beenden
 """)
     return eingabe
+def programmEnde():
+    if namensfehler == 1:
+        print("Ich wünsche ihnen, einen schönen Tag!")
+    else:
+        print("Noch einen schönen Tag,", konto["name"])
+    sys.exit()
+
 
 konten = konten_laden()
 
@@ -76,17 +84,17 @@ while True:
     if angemeldet:
         break
     else:
+        namensfehler = 1
         print("Maximale Versuche erreicht! Anmeldung abgebrochen.")
-        sys.exit()
+        programmEnde()
 
 while True:
     startmenu()
 
     if eingabe == "5":
         print("Du hast die Anwendung beendet")
-        print("Noch einen schönen Tag,", konto["name"])
         konten_speichern(konten)
-        sys.exit()
+        programmEnde()
 
     elif eingabe == "4":
         while True:
@@ -127,9 +135,8 @@ while True:
             if abruchÜberweisung == "1":
                 break
             elif abruchÜberweisung == "2":
-                print("Schönen Tag noch!")
                 konten_speichern(konten)
-                sys.exit()
+                programmEnde()
             else:
                 print("Bitte 1 oder 2 wählen.")
 
@@ -158,9 +165,8 @@ while True:
             if abruchAuszahlung == "1":
                 break
             elif abruchAuszahlung == "2":
-                print("Schönen Tag noch!")
                 konten_speichern(konten)
-                sys.exit()
+                programmEnde()
             else:
                 print("Bitte 1 oder 2 wählen.")
                 continue
@@ -190,9 +196,8 @@ while True:
                     if abruchEinzahlung == "1":
                         break
                     elif abruchEinzahlung == "2":
-                        print("Schönen Tag noch!")
                         konten_speichern(konten)
-                        sys.exit()
+                        programmEnde()
                     else:
                         print("Bitte 1 oder 2 wählen.")
                         continue
@@ -206,9 +211,8 @@ while True:
             if abruchKontostand == "1":
                 break
             elif abruchKontostand == "2":
-                print("Schönen Tag noch!")
                 konten_speichern(konten) 
-                sys.exit()
+                programmEnde()
             else:
                 print("Bitte 1 oder 2 wählen.")
     konten_speichern(konten)
