@@ -31,7 +31,7 @@ def startmenu():
     global eingabe
     eingabe = input("""Willkommen zu Kosondi
 Was möchten Sie machen?
-1. Kontostand   2. Einzahlen  3. Auszahlen  4. Überweisen  5. Beenden
+1. Kontostand   2. Einzahlen  3. Auszahlen  4. Überweisen  5. Beenden  6. Verlauf
 """)
     return eingabe
 def programmEnde():
@@ -215,4 +215,7 @@ while True:
                 programmEnde()
             else:
                 print("Bitte 1 oder 2 wählen.")
+    elif eingabe == "6":
+        print(Verlauf)
+    
     konten_speichern(konten)
