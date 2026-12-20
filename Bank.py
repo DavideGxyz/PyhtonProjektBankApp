@@ -151,7 +151,7 @@ while True:
                 if auszahlangabe > float(konto["kontostand"]):
                     print("Sie haben nicht so Viel auf ihrem Konto, sie haben:", konto["kontostand"],)
                     continue
-                if auszahlangabe < float(konto["kontostand"]):
+                if auszahlangabe <= float(konto["kontostand"]):
                     print(f"Sie haben nun {auszahlangabe} Franken ausgezahlt, ihr Guthaben Beträgt:",(int(konto["kontostand"]) - int(auszahlangabe)))
                     konto["kontostand"] -= auszahlangabe
                     break
