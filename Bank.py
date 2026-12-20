@@ -28,7 +28,6 @@ def konto_finden(konten, nummer):
             return konto
     return None
 def startmenu():
-    global eingabe
     eingabe = input("""Willkommen zu Kosondi
 Was möchten Sie machen?
 1. Kontostand   2. Einzahlen  3. Auszahlen  4. Überweisen  5. Beenden  6. Verlauf
@@ -40,6 +39,18 @@ def programmEnde():
     else:
         print("Noch einen schönen Tag,", konto["name"])
     sys.exit()
+def beendmenu():
+    while True:
+        wahl = input("""Was möchten sie machen
+1. Hauptmenü  2. Beenden
+""")
+        if wahl == "1":
+            return
+        elif wahl == "2":
+            konten_speichern(konten)
+            programmEnde()
+        else:
+            print("Bitte 1 oder 2 wählen.")
 
 max_versuche = 3
 Auszahlungslimit = 1000.0
@@ -64,7 +75,7 @@ while True:
         anmeldungPIN = input("Bitte PIN eingeben: ")
         try:
             int(anmeldungPIN)
-        except:
+        except ValueError:
             print("Bitte nur Zahlen eingeben.")
             versuche += 1
             continue
@@ -75,10 +86,8 @@ while True:
             break
         else:
             versuche += 1
-            if versuche == 1:
-                print("Falscher PIN noch 2 Versuche")
-            if versuche == 2:
-                print("Falscher PIN noch 1 Versuch")
+            if versuche < max_versuche:
+                print("Falscher PIN, verbleibende Versuche:", max_versuche - versuche)
 
     if angemeldet:
         break
@@ -88,7 +97,7 @@ while True:
         programmEnde()
 
 while True:
-    startmenu()
+    eingabe = startmenu()
 
     if eingabe == "5":
         print("Du hast die Anwendung beendet")
@@ -114,112 +123,68 @@ while True:
                     print("Bitte gültige Zahl eingeben")
                     continue
                 if überweisangabe > überweisungslimit:
-                    print("Sie überschreiten die Überweisungslimite von", überweisungslimit)
+                    print("Sie überschreiten die Überweisungslimite von", überweisungslimit, "CHF")
                     continue
                 if überweisangabe > konto["kontostand"]:
-                    print("Sie haben nicht so viel auf ihrem Konto, sie haben:", konto["kontostand"])
+                    print("Sie haben nicht so viel auf ihrem Konto, sie haben:", konto["kontostand"], "CHF")
                     continue
                 konto["kontostand"] -= überweisangabe
                 empfänger["kontostand"] += überweisangabe
                 verlauf.append(f"Überweisung an {empfänger['name']}: -{überweisangabe} CHF")
-                print(f"Sie haben {überweisangabe} Franken an", empfänger["name"], "überwiesen.")
-                print("Ihr neuer Kontostand beträgt:", konto["kontostand"])
+                print(f"Sie haben {überweisangabe} CHF an", empfänger["name"], "überwiesen.")
+                print("Ihr neuer Kontostand beträgt:", konto["kontostand"], "CHF")
                 break
-            except:
+            except ValueError:
                 print("Bitte gültige Zahl eingeben")
 
-        while True:
-            abruchÜberweisung = input("""Was möchten sie machen
-1. Hauptmenü  2. Beenden
-""")
-            if abruchÜberweisung == "1":
-                break
-            elif abruchÜberweisung == "2":
-                konten_speichern(konten)
-                programmEnde()
-            else:
-                print("Bitte 1 oder 2 wählen.")
+        beendmenu()
 
     elif eingabe == "3":
         while True:
             try:
                 auszahlangabe = float(input("Wie viel möchten sie auszahlen? "))
                 if auszahlangabe <= 0:
-                    print("Bitte gültige Zahl")
+                    print("Bitte gültige Zahl eingeben")
                     continue
                 if auszahlangabe > Auszahlungslimit:
-                    print("Sie überschreiten die Auszahlungslimite von", Auszahlungslimit)
+                    print("Sie überschreiten die Auszahlungslimite von", Auszahlungslimit, "CHF")
                     continue
-                if auszahlangabe > float(konto["kontostand"]):
-                    print("Sie haben nicht so Viel auf ihrem Konto, sie haben:", konto["kontostand"],)
+                if auszahlangabe > konto["kontostand"]:
+                    print("Sie haben nicht so viel auf ihrem Konto, sie haben:", konto["kontostand"], "CHF")
                     continue
-                if auszahlangabe <= float(konto["kontostand"]):
-                    print(f"Sie haben nun {auszahlangabe} Franken ausgezahlt, ihr Guthaben Beträgt:",(int(konto["kontostand"]) - int(auszahlangabe)))
-                    konto["kontostand"] -= auszahlangabe
-                    verlauf.append(f"Auszahlung: -{auszahlangabe} CHF")
-                    break
-            except:
-                print("Bitte gültige Zahl eingeben")
-                continue
-
-        while True:
-            abruchAuszahlung = input("""Was möchten sie machen
-1. Hauptmenü  2. Beenden
-""")
-            if abruchAuszahlung == "1":
+                konto["kontostand"] -= auszahlangabe
+                verlauf.append(f"Auszahlung: -{auszahlangabe} CHF")
+                print(f"Sie haben nun {auszahlangabe} CHF ausgezahlt, ihr Guthaben beträgt:", konto["kontostand"], "CHF")
                 break
-            elif abruchAuszahlung == "2":
-                konten_speichern(konten)
-                programmEnde()
-            else:
-                print("Bitte 1 oder 2 wählen.")
-                continue
+            except ValueError:
+                print("Bitte gültige Zahl eingeben")
+
+        beendmenu()
+
     elif eingabe == "2":
-        print("Einzahlung")
         while True:
             try:
-                einzahlangabe = float(input("""Wie viel möchten sie einzahlen?, ACHTUNG: Limite Beträgt CHF.- 5000 
+                einzahlangabe = float(input("""Wie viel möchten sie einzahlen? ACHTUNG: Limite beträgt 5000 CHF
 """))
-                if einzahlangabe >= einzahlungslimit:
-                    print("Sie überschreiten die Einzahlungslimite ")
+                if einzahlangabe <= 0:
+                    print("Bitte gültige Zahl eingeben")
                     continue
+                if einzahlangabe > einzahlungslimit:
+                    print("Sie überschreiten die Einzahlungslimite von", einzahlungslimit, "CHF")
+                    continue
+                konto["kontostand"] += einzahlangabe
+                verlauf.append(f"Einzahlung: +{einzahlangabe} CHF")
+                print(f"Sie haben nun {einzahlangabe} CHF eingezahlt, ihr Guthaben beträgt:", konto["kontostand"], "CHF")
+                break
+            except ValueError:
+                print("Bitte gültige Zahl eingeben")
 
-                elif einzahlangabe <= 0:
-                    print("Geben sie bitte eine gültige Zahl ein ")
-                    continue
-                else:
-                    konto["kontostand"] += einzahlangabe
-                    verlauf.append(f"Einzahlung: +{einzahlangabe} CHF")
-                    print(f"Sie haben nun {einzahlangabe} Franken eingezahlt. Ihr aktueller Kontostand beträgt: ",konto["kontostand"])
-                    break
-            except:
-                print("Bitte gültige Zahl eingeben ")
-        while True:
-                    abruchEinzahlung = input("""Was möchten sie machen
-1. Hauptmenü  2. Beenden
-""")
-                    if abruchEinzahlung == "1":
-                        break
-                    elif abruchEinzahlung == "2":
-                        konten_speichern(konten)
-                        programmEnde()
-                    else:
-                        print("Bitte 1 oder 2 wählen.")
-                        continue
+        beendmenu()
 
     elif eingabe == "1":
-        while True:
-            print(konto["kontostand"])
-            abruchKontostand = input("""Was möchten sie machen
-1. Hauptmenü  2. Beenden
-""")
-            if abruchKontostand == "1":
-                break
-            elif abruchKontostand == "2":
-                konten_speichern(konten) 
-                programmEnde()
-            else:
-                print("Bitte 1 oder 2 wählen.")
+        print("Ihr Kontostand beträgt:", konto["kontostand"], "CHF")
+        beendmenu()
+
     elif eingabe == "6":
         if len(verlauf) == 0:
             print("Noch keine Buchungen.")
@@ -227,5 +192,9 @@ while True:
             print("Ihr Verlauf:")
             for eintrag in verlauf:
                 print(eintrag)
-    
+        beendmenu()
+
+    else:
+        print("Bitte eine Zahl von 1 bis 6 wählen.")
+
     konten_speichern(konten)
