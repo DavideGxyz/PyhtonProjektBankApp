@@ -2,7 +2,7 @@ import sys
 
 def konten_laden():
     konten = []
-    datei = open("konten.txt", "r")
+    datei = open("Konten.txt", "r")
     for zeile in datei:
         if zeile.strip() == "":      
             continue                
@@ -17,7 +17,7 @@ def konten_laden():
     datei.close()
     return konten
 def konten_speichern(konten):
-    datei = open("konten.txt", "w")
+    datei = open("Konten.txt", "w")
     for konto in konten:
         zeile = konto["nummer"] + ";" + konto["name"] + ";" + konto["pin"] + ";" + str(konto["kontostand"])
         datei.write(zeile + "\n")
