@@ -145,6 +145,9 @@ while True:
                 if auszahlangabe <= 0:
                     print("Bitte gültige Zahl")
                     continue
+                if auszahlangabe > Auszahlungslimit:
+                    print("Sie überschreiten die Auszahlungslimite von", Auszahlungslimit)
+                    continue
                 if auszahlangabe > float(konto["kontostand"]):
                     print("Sie haben nicht so Viel auf ihrem Konto, sie haben:", konto["kontostand"],)
                     continue
@@ -152,8 +155,6 @@ while True:
                     print(f"Sie haben nun {auszahlangabe} Franken ausgezahlt, ihr Guthaben Beträgt:",(int(konto["kontostand"]) - int(auszahlangabe)))
                     konto["kontostand"] -= auszahlangabe
                     break
-                if auszahlangabe >= Auszahlungslimit:
-                    print("Sie überschreiten die Auszahlungslimite")
             except:
                 print("Bitte gültige Zahl eingeben")
                 continue
