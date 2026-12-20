@@ -49,6 +49,7 @@ versuche = 0
 namensfehler = 0
 angemeldet = False
 konten = konten_laden()
+verlauf = []
 
 while True:
     while True:
@@ -120,6 +121,7 @@ while True:
                     continue
                 konto["kontostand"] -= überweisangabe
                 empfänger["kontostand"] += überweisangabe
+                verlauf.append(f"Überweisung an {empfänger['name']}: -{überweisangabe} CHF")
                 print(f"Sie haben {überweisangabe} Franken an", empfänger["name"], "überwiesen.")
                 print("Ihr neuer Kontostand beträgt:", konto["kontostand"])
                 break
@@ -154,6 +156,7 @@ while True:
                 if auszahlangabe <= float(konto["kontostand"]):
                     print(f"Sie haben nun {auszahlangabe} Franken ausgezahlt, ihr Guthaben Beträgt:",(int(konto["kontostand"]) - int(auszahlangabe)))
                     konto["kontostand"] -= auszahlangabe
+                    verlauf.append(f"Auszahlung: -{auszahlangabe} CHF")
                     break
             except:
                 print("Bitte gültige Zahl eingeben")
@@ -186,6 +189,7 @@ while True:
                     continue
                 else:
                     konto["kontostand"] += einzahlangabe
+                    verlauf.append(f"Einzahlung: +{einzahlangabe} CHF")
                     print(f"Sie haben nun {einzahlangabe} Franken eingezahlt. Ihr aktueller Kontostand beträgt: ",konto["kontostand"])
                     break
             except:
@@ -217,6 +221,11 @@ while True:
             else:
                 print("Bitte 1 oder 2 wählen.")
     elif eingabe == "6":
-        print(Verlauf)
+        if len(verlauf) == 0:
+            print("Noch keine Buchungen.")
+        else:
+            print("Ihr Verlauf:")
+            for eintrag in verlauf:
+                print(eintrag)
     
     konten_speichern(konten)
